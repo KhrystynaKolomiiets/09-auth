@@ -16,9 +16,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${tag} notes`,
     description: `Notes from category ${tag}`,
     openGraph: {
-      title: "Notes App",
-      description: "Notes App",
-      url: "https://08-zustand-liard-three.vercel.app/",
+      title: `${tag} notes`,
+      description: `Notes from category ${tag}`,
+      url: `https://08-zustand-liard-three.vercel.app/notes/filter/${tag}`,
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",

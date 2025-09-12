@@ -42,9 +42,11 @@ export default function NotesClient({ tag }: NotesClientProps) {
             totalPages={totalPages}
           />
         )}
-        <button className={css.button}>
-          <Link href={"/notes/action/create"}>Create note +</Link>
-        </button>
+
+        <Link href={"/notes/action/create"}>
+          {" "}
+          <button className={css.button}>Create note +</button>{" "}
+        </Link>
       </div>
       {data?.notes && <NoteList notes={data?.notes} />}
     </div>

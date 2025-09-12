@@ -5,11 +5,11 @@ import css from "@/app/notes/action/create/CreateNote.module.css";
 
 export const metadata: Metadata = {
   title: "Create your note",
-  description: "Fill in the from and you will create your own note",
+  description: "Fill in the form and you will create your own note",
   openGraph: {
     title: "Note Form",
     description: "Note creation form",
-    url: "https://08-zustand-liard-three.vercel.app/",
+    url: "https://08-zustand-liard-three.vercel.app/notes/action/create",
     images: [
       {
         url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",

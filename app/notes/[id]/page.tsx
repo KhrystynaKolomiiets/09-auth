@@ -10,15 +10,15 @@ import { fetchNoteById } from "@/lib/api";
 export async function generateMetadata({
   params,
 }: NotePageProps): Promise<Metadata> {
-    const { id } = await params;
-    const note = await fetchNoteById(id);
+  const { id } = await params;
+  const note = await fetchNoteById(id);
   return {
     title: `${note.title} details`,
     description: note.content,
     openGraph: {
-      title: "Notes App",
-      description: "Notes App",
-      url: "https://08-zustand-liard-three.vercel.app/",
+      title: `${note.title} details`,
+      description: note.content,
+      url: `https://08-zustand-liard-three.vercel.app/notes/${note.id}`,
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
