@@ -1,0 +1,53 @@
+import { fetchNotes } from "@/lib/api";
+import { Tag } from "@/types/notes";
+import {
+  dehydrate,
+  HydrationBoundary,
+  QueryClient,
+} from "@tanstack/react-query";
+import NotesClient from "./Notes.client";
+import { Metadata } from "next";
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const tag = slug[0] === "All" ? "All" : (slug[0] as Tag);
+
+  return {
+    title: `${tag} notes`,
+    description: `Notes from category ${tag}`,
+    openGraph: {
+      title: "Notes App",
+      description: "Notes App",
+      url: "https://localhost",
+      images: [
+        {
+          url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          width: 1200,
+          height: 630,
+          alt: "note",
+        },
+      ],
+      type: "website",
+    },
+  };
+}
+
+interface Props {
+  params: Promise<{ slug: string[] }>;
+}
+
+export default async function NotesPage({ params }: Props) {
+  const { slug } = await params;
+  const tag = slug[0] === "All" ? undefined : (slug[0] as Tag);
+  const queryClient = new QueryClient();
+  await queryClient.prefetchQuery({
+    queryKey: ["notes", 1, "", tag],
+    queryFn: () => fetchNotes(1, "", tag),
+  });
+
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <NotesClient tag={tag} />
+    </HydrationBoundary>
+  );
+}

@@ -1,0 +1,52 @@
+"use client";
+
+import SearchBox from "@/components/SearchBox/SearchBox";
+import { fetchNotes } from "@/lib/api";
+import { Tag } from "@/types/notes";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import NoteList from "@/components/NoteList/NoteList";
+import css from "@/app/notes/filter/[...slug]/NotesPage.module.css";
+import Pagination from "@/components/Pagination/Pagination";
+import { useDebouncedCallback } from "use-debounce";
+import Link from "next/link";
+
+interface NotesClientProps {
+  tag?: Tag;
+}
+
+export default function NotesClient({ tag }: NotesClientProps) {
+  const [page, setPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const { data } = useQuery({
+    queryKey: ["notes", page, searchQuery, tag],
+    queryFn: () => fetchNotes(page, searchQuery, tag),
+    placeholderData: keepPreviousData,
+    refetchOnMount: false,
+  });
+  const totalPages = data?.totalPages || 0;
+  const debauncedSearch = useDebouncedCallback((newQuery: string) => {
+    setSearchQuery(newQuery);
+    setPage(1);
+  }, 300);
+
+  return (
+    <div className={css.app}>
+      <div className={css.toolbar}>
+        <SearchBox onSearch={debauncedSearch} />
+        {totalPages > 1 && (
+          <Pagination
+            handlePageChange={setPage}
+            currentPage={page}
+            totalPages={totalPages}
+          />
+        )}
+        <button className={css.button}>
+          <Link href={"/notes/action/create"}>Create note +</Link>
+        </button>
+      </div>
+      {data?.notes && <NoteList notes={data?.notes} />}
+    </div>
+  );
+}

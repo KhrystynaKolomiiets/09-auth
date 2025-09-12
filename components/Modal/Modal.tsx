@@ -1,0 +1,14 @@
+import css from "@/components/Modal/Modal.module.css";
+
+interface ModalProps{
+    children: React.ReactNode;
+    onClose: () => void;
+}
+
+export default function Modal({children}:ModalProps) {
+  return (
+    <div className={css.backdrop} role="dialog" aria-modal="true">
+      <div className={css.modal}>{children}</div>
+    </div>
+  );
+}
