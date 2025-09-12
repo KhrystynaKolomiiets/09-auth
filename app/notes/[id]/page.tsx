@@ -18,7 +18,7 @@ export async function generateMetadata({
     openGraph: {
       title: "Notes App",
       description: "Notes App",
-      url: "https://localhost",
+      url: "https://08-zustand-liard-three.vercel.app/",
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",

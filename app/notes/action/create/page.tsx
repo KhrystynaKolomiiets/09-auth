@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Note Form",
     description: "Note creation form",
-    url: "https://localhost",
+    url: "https://08-zustand-liard-three.vercel.app/",
     images: [
       {
         url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
