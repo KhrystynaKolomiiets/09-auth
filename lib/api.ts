@@ -1,4 +1,4 @@
-import { Note, Tag } from "@/types/notes";
+import { Note, Tag } from "@/types/note";
 import axios from "axios";
 
 axios.defaults.baseURL = "https://notehub-public.goit.study/api";

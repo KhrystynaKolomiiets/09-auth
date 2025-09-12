@@ -1,5 +1,5 @@
 import { fetchNotes } from "@/lib/api";
-import { Tag } from "@/types/notes";
+import { Tag } from "@/types/note";
 import {
   dehydrate,
   HydrationBoundary,

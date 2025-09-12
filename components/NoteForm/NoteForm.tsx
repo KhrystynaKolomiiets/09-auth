@@ -2,7 +2,7 @@
 
 import css from "@/components/NoteForm/NoteForm.module.css";
 
-import type { Tag } from "@/types/notes";
+import type { Tag } from "@/types/note";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createNote } from "@/lib/api";
 import { useRouter } from "next/navigation";

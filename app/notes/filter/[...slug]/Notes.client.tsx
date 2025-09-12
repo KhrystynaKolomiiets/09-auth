@@ -2,7 +2,7 @@
 
 import SearchBox from "@/components/SearchBox/SearchBox";
 import { fetchNotes } from "@/lib/api";
-import { Tag } from "@/types/notes";
+import { Tag } from "@/types/note";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import NoteList from "@/components/NoteList/NoteList";

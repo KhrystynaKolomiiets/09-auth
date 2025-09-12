@@ -1,6 +1,6 @@
 import css from "@/components/NoteList/NoteList.module.css";
 import { deleteNote } from "@/lib/api";
-import { Note } from "@/types/notes";
+import { Note } from "@/types/note";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useState } from "react";
