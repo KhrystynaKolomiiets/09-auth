@@ -1,4 +1,4 @@
-import { Tag } from "@/types/note";
+
 import { InitialValues } from "@/components/NoteForm/NoteForm";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";

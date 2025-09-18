@@ -1,4 +1,4 @@
-import { fetchNotes } from "@/lib/api";
+
 import { Tag } from "@/types/note";
 import {
   dehydrate,
@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-query";
 import NotesClient from "./Notes.client";
 import { Metadata } from "next";
+import { fetchNotesServer } from "@/lib/api/serverApi";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -42,7 +43,7 @@ export default async function NotesPage({ params }: Props) {
   const queryClient = new QueryClient();
   await queryClient.prefetchQuery({
     queryKey: ["notes", 1, "", tag],
-    queryFn: () => fetchNotes(1, "", tag),
+    queryFn: () => fetchNotesServer(1, "", tag),
   });
 
   return (

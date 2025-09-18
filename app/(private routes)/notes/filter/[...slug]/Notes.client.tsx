@@ -1,12 +1,12 @@
 "use client";
 
 import SearchBox from "@/components/SearchBox/SearchBox";
-import { fetchNotes } from "@/lib/api";
+import { fetchNotes } from "@/lib/api/clientApi";
 import { Tag } from "@/types/note";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import NoteList from "@/components/NoteList/NoteList";
-import css from "@/app/notes/filter/[...slug]/NotesPage.module.css";
+import css from "@/app/(private routes)/notes/filter/[...slug]/NotesPage.module.css";
 import Pagination from "@/components/Pagination/Pagination";
 import { useDebouncedCallback } from "use-debounce";
 import Link from "next/link";

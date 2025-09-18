@@ -5,13 +5,14 @@ import {
 } from "@tanstack/react-query";
 import NoteDetails from "./NoteDetails.client";
 import { Metadata } from "next";
-import { fetchNoteById } from "@/lib/api";
+
+import { fetchNoteByIdServer } from "@/lib/api/serverApi";
 
 export async function generateMetadata({
   params,
 }: NotePageProps): Promise<Metadata> {
   const { id } = await params;
-  const note = await fetchNoteById(id);
+  const note = await fetchNoteByIdServer(id);
   return {
     title: `${note.title} details`,
     description: note.content,
@@ -40,7 +41,7 @@ export default async function NotePage({ params }: NotePageProps) {
   const queryClient = new QueryClient();
   await queryClient.prefetchQuery({
     queryKey: ["note", id],
-    queryFn: () => fetchNoteById(id),
+    queryFn: () => fetchNoteByIdServer(id),
   });
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
